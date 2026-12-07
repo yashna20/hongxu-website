@@ -1,0 +1,132 @@
+# Pages CMS settings: tells app.pagescms.org which forms to show.
+# Every form saves into a file in the "content" folder; the website reads those files.
+
+media:
+  input: assets/images
+  output: assets/images
+  categories: [image]
+
+content:
+  - name: publications
+    label: Publications
+    type: file
+    path: content/publications.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: authors
+        label: Authors
+        type: string
+        description: "Example: Zhou, H., Zheng, W., Bhattarai, R."
+      - name: year
+        label: Year
+        type: number
+        required: true
+      - name: journal
+        label: Journal
+        type: string
+      - name: details
+        label: Volume, pages
+        type: string
+        description: "Example: 267, 122500"
+      - name: link
+        label: Link to paper (DOI)
+        type: string
+        description: "Example: https://doi.org/10.1016/j.watres.2024.122500"
+      - name: scales
+        label: Research scale
+        type: select
+        description: Choose one or more. The paper appears under each chosen scale.
+        options:
+          multiple: true
+          values:
+            - { value: lab, label: Laboratory }
+            - { value: field, label: Field }
+            - { value: landscape, label: Landscape }
+
+  - name: projects
+    label: Projects & Grants
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: scale
+        label: Research scale
+        type: select
+        options:
+          values:
+            - { value: lab, label: Laboratory }
+            - { value: field, label: Field }
+            - { value: landscape, label: Landscape }
+      - name: status
+        label: Status
+        type: select
+        description: "Future direction = shown under Future research directions"
+        options:
+          values:
+            - { value: ongoing, label: Ongoing }
+            - { value: completed, label: Completed }
+            - { value: future, label: Future direction }
+      - name: years
+        label: Years
+        type: string
+        description: "Example: 2025–2027"
+      - name: role
+        label: Role
+        type: string
+        description: "Example: PI or Co-PI. Projects with a role also appear under Grants in the CV."
+      - name: funder
+        label: Funder
+        type: string
+
+  - name: awards
+    label: Honors & Awards
+    type: file
+    path: content/awards.json
+    list: true
+    fields:
+      - name: year
+        label: Year
+        type: string
+        description: "Example: 2026 or 2025–26"
+      - name: text
+        label: Award
+        type: string
+        required: true
+
+  - name: gallery
+    label: Gallery photos
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - name: year
+        label: Year
+        type: number
+        required: true
+      - name: photo
+        label: Photo
+        type: image
+        required: true
+      - name: caption
+        label: Caption
+        type: string
+
+  - name: research-photos
+    label: Research page photos
+    type: file
+    path: content/research-photos.json
+    fields:
+      - { name: lab, label: Laboratory scale card, type: image }
+      - { name: field, label: Field scale card, type: image }
+      - { name: landscape, label: Landscape scale card, type: image }
+      - { name: how, label: HOW card, type: image }
+      - { name: where, label: WHERE card, type: image }
+      - { name: when, label: WHEN card, type: image }

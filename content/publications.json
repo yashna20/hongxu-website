@@ -1,0 +1,83 @@
+[
+    {
+      "title": "Treatment trains vs. single-stage biochar-enhanced woodchip bioreactors",
+      "authors": "Zhou, H., et al.",
+      "year": 2026,
+      "journal": "Journal of Cleaner Production",
+      "details": "571, 148857",
+      "link": "https://doi.org/10.1016/j.jclepro.2026.148857",
+      "scales": ["field"]
+    },
+    {
+      "title": "Performance, stability, and cost-effectiveness of a bioreactor-biochar (B2) system for nutrient removal from agricultural drainage",
+      "authors": "Zhou, H., Timalsina, H., et al.",
+      "year": 2026,
+      "journal": "Journal of Water Process Engineering",
+      "details": "81, 109258",
+      "link": "https://doi.org/10.1016/j.jwpe.2025.109258",
+      "scales": ["field"]
+    },
+    {
+      "title": "Exploring the engineering-scale potential of designer biochar pellets for phosphorus loss reduction from tile-drained agroecosystems",
+      "authors": "Zhou, H., Timalsina, H., Chen, P., Circenis, S., Cooke, R., Oladeji, O., Tian, G., Lollato, R. P., Bhattarai, R., Zheng, W.",
+      "year": 2024,
+      "journal": "Water Research",
+      "details": "267, 122500",
+      "link": "https://doi.org/10.1016/j.watres.2024.122500",
+      "scales": ["field"]
+    },
+    {
+      "title": "Simultaneous removal of nutrients and pharmaceuticals and personal care products using two-stage woodchip bioreactor-biochar treatment systems",
+      "authors": "Zhou, H., et al.",
+      "year": 2024,
+      "journal": "Journal of Hazardous Materials",
+      "details": "480, 135882",
+      "link": "https://doi.org/10.1016/j.jhazmat.2024.135882",
+      "scales": ["lab"]
+    },
+    {
+      "title": "Sorption materials for phosphorus reduction in drained agricultural fields: Gaps between the results from laboratory evaluation and field application",
+      "authors": "Zhou, H., Zheng, W., Cooke, R., Oladeji, O., et al.",
+      "year": 2024,
+      "journal": "Ecological Engineering",
+      "details": "207, 107351",
+      "link": "https://doi.org/10.1016/j.ecoleng.2024.107351",
+      "scales": ["lab", "field"]
+    },
+    {
+      "title": "Advancing circular nutrient economy to achieve benefits beyond nutrient loss reduction in the Mississippi/Atchafalaya River basin",
+      "authors": "Zhou, H., Margenot, A. J., Zheng, W., Wardropper, C. B., Cusick, R. D., Bhattarai, R.",
+      "year": 2023,
+      "journal": "Journal of Soil and Water Conservation",
+      "details": "78(4), 82A–84A",
+      "link": "https://doi.org/10.2489/jswc.2023.0323A",
+      "scales": ["landscape"]
+    },
+    {
+      "title": "Phosphorus pollution control using waste-based adsorbents: Material synthesis, modification, and sustainability",
+      "authors": "Zhou, H., Margenot, A. J., Li, Y., Si, B., Wang, T., Zhang, Y., Li, S., Bhattarai, R.",
+      "year": 2022,
+      "journal": "Critical Reviews in Environmental Science and Technology",
+      "details": "52(12), 2023–2059",
+      "link": "https://doi.org/10.1080/10643389.2020.1866414",
+      "scales": ["lab"]
+    },
+    {
+      "title": "Towards sustainable coal industry: Turning coal bottom ash into wealth",
+      "authors": "Zhou, H., et al.",
+      "year": 2022,
+      "journal": "Science of The Total Environment",
+      "details": "804, 149985",
+      "link": "https://doi.org/10.1016/j.scitotenv.2021.149985",
+      "scales": ["lab"]
+    },
+    {
+      "title": "Utilization of coal fly and bottom ash pellet for phosphorus adsorption: Sustainable management and evaluation",
+      "authors": "Zhou, H., et al.",
+      "year": 2019,
+      "journal": "Resources, Conservation & Recycling",
+      "details": "149, 372–380",
+      "link": "https://doi.org/10.1016/j.resconrec.2019.06.017",
+      "scales": ["lab"]
+    }
+  ]

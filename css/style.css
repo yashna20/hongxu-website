@@ -211,3 +211,7 @@ body.gallery-page { background: #111a1f; color: #c9d3d6; }
 /* Smooth scrolling when a menu item is clicked; leaves room for the sticky menu */
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Photo inside research cards (set from Pages CMS) */
+.fcard > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
+.g-empty { color: #93a1a6; margin-top: 24px; }
