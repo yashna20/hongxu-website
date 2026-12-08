@@ -1,4 +1,4 @@
-[
+{ "items": [
     { "year": "2026", "text": "Trailblazers in Engineering Fellow, Purdue University College of Engineering" },
     { "year": "2026", "text": "PRI Noteworthy Accomplishment by a Postdoctoral Fellow, Prairie Research Institute" },
     { "year": "2025–26", "text": "Soil and Water Conservation Society Emerging Leaders Program" },
@@ -15,4 +15,4 @@
     { "year": "2022–24", "text": "NCR-SARE Graduate Student Grant Award, USDA" },
     { "year": "2022–23", "text": "Waste Management Research Scholarship, Air & Waste Management Association" },
     { "year": "2022–24", "text": "Student-led Project, Student Sustainability Committee, UIUC" }
-  ]
+] }

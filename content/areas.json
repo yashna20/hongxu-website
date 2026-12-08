@@ -1,0 +1,7 @@
+{
+    "items": [
+      { "id": "lab", "name": "Laboratory scale", "focus": "Material and technology innovation", "summary": "Develop functional materials and treatment technologies, investigate pollutant removal and transformation mechanisms, and optimize material properties and operating conditions.", "examples": "designer biochar, nutrient sorption, and PFAS capture and destruction" },
+      { "id": "field", "name": "Field scale", "focus": "Engineering validation and optimization", "summary": "Evaluate treatment performance under real-world environmental and hydraulic conditions through field experiments and monitoring.", "examples": "agricultural drainage treatment, woodchip bioreactors, biochar-based systems, and nature-based solutions" },
+      { "id": "landscape", "name": "Landscape scale", "focus": "Data-driven environmental management", "summary": "Integrate monitoring, spatial analysis, statistical synthesis, and machine learning to characterize pollution patterns and support targeted interventions.", "examples": "PFAS monitoring and mapping, meta-analysis of biochar-amended nature-based systems, and future watershed-scale treatment prioritization" }
+    ]
+  }

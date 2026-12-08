@@ -1,5 +1,7 @@
 # Pages CMS settings: tells app.pagescms.org which forms to show.
 # Every form saves into a file in the "content" folder; the website reads those files.
+# Lists (papers, projects, news, awards, photos...) can be reordered in the editor:
+# the website shows them in the same order.
 
 media:
   input: assets/images
@@ -7,27 +9,24 @@ media:
   categories: [image, document]
 
 content:
+  # ---------------------------------------------------------------- Profile
   - name: profile
-    label: Profile
+    label: Profile (sidebar)
     type: file
     path: content/profile.json
     fields:
+      - { name: name, label: Name, type: string, required: true }
       - name: photo
         label: Profile photo
         type: image
         description: A square or portrait photo works best.
-      - name: title
-        label: Job title
-        type: string
-      - name: email
-        label: Email
-        type: string
-      - name: scholar
-        label: Google Scholar link
-        type: string
-      - name: linkedin
-        label: LinkedIn link
-        type: string
+      - { name: title, label: Job title, type: string }
+      - { name: organization, label: Organization, type: string }
+      - { name: university, label: University, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: scholar, label: Google Scholar link, type: string }
+      - { name: linkedin, label: LinkedIn link, type: string }
       - name: orcid
         label: ORCID link
         type: string
@@ -35,128 +34,240 @@ content:
       - name: cv
         label: CV (PDF)
         type: file
-        description: Upload a PDF. The "Download full CV" link will use it.
-        
+        description: Upload a PDF. The "Download full CV" link uses it.
+
+  # ---------------------------------------------------------------- Home
+  - name: home
+    label: Home (title & vision)
+    type: file
+    path: content/home.json
+    fields:
+      - { name: title, label: Main title, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: vision, label: Vision paragraph, type: text }
+
+  # ---------------------------------------------------------------- Section titles
+  - name: sections
+    label: Section titles & menu
+    type: file
+    path: content/sections.json
+    fields:
+      - { name: research, label: Research section title, type: string }
+      - { name: news, label: News section title, type: string }
+      - { name: publications, label: Projects & Publications section title, type: string }
+      - { name: future, label: Future research directions title, type: string }
+      - { name: cv, label: CV section title, type: string }
+      - { name: gallery, label: Gallery section title, type: string }
+      - { name: scholar_note, label: Note under publications, type: string }
+
+  # ---------------------------------------------------------------- Research diagram
+  - name: research
+    label: Research diagram
+    type: file
+    path: content/research.json
+    fields:
+      - { name: scales_title, label: Blue box title, type: string }
+      - name: scales
+        label: Scale cards (blue box)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - name: area
+            label: Color
+            type: select
+            options:
+              values:
+                - { value: lab, label: Blue (Laboratory) }
+                - { value: field, label: Orange (Field) }
+                - { value: landscape, label: Green (Landscape) }
+          - { name: title, label: Title, type: string }
+          - { name: subtitle, label: Subtitle, type: string }
+          - { name: text, label: Description, type: text }
+          - { name: photo, label: Photo, type: image }
+      - { name: arrow1, label: First arrow label, type: string }
+      - { name: questions_title, label: Green box title, type: string }
+      - name: questions
+        label: Question cards (green box)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{word} - {label}" }
+        fields:
+          - { name: word, label: Key word (e.g. HOW), type: string }
+          - { name: label, label: Label, type: string }
+          - { name: text, label: Question, type: text }
+          - { name: photo, label: Photo, type: image }
+      - { name: arrow2, label: Second arrow label, type: string }
+      - { name: outcome, label: Final outcome box, type: string }
+
+  # ---------------------------------------------------------------- News
+  - name: news
+    label: News & Media
+    type: file
+    path: content/news.json
+    fields:
+      - name: items
+        label: News items (top of the list shows first)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{date} · {title}" }
+        fields:
+          - { name: date, label: Date, type: string, description: "Example: March 2026" }
+          - name: type
+            label: Type
+            type: select
+            options:
+              values: [Interview, News, Talk, Podcast, Feature, Award]
+          - { name: title, label: Title, type: string, required: true }
+          - { name: outlet, label: Outlet / where, type: string, description: "Example: Illinois News Bureau" }
+          - { name: link, label: Link, type: string }
+          - { name: summary, label: Short description (optional), type: text }
+          - { name: image, label: Image (optional), type: image }
+
+  # ---------------------------------------------------------------- Research areas
+  - name: areas
+    label: Research areas (Projects & Publications headings)
+    type: file
+    path: content/areas.json
+    fields:
+      - name: items
+        label: Research areas (order = order on the page)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - name: id
+            label: Area (do not change)
+            type: select
+            options:
+              values:
+                - { value: lab, label: Laboratory }
+                - { value: field, label: Field }
+                - { value: landscape, label: Landscape }
+          - { name: name, label: Heading, type: string }
+          - { name: focus, label: Focus (after the dash), type: string }
+          - { name: summary, label: Description, type: text }
+          - { name: examples, label: Examples, type: text }
+
+  # ---------------------------------------------------------------- Publications
   - name: publications
     label: Publications
     type: file
     path: content/publications.json
-    list: true
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: authors
-        label: Authors
-        type: string
-        description: "Example: Zhou, H., Zheng, W., Bhattarai, R."
-      - name: year
-        label: Year
-        type: number
-        required: true
-      - name: journal
-        label: Journal
-        type: string
-      - name: details
-        label: Volume, pages
-        type: string
-        description: "Example: 267, 122500"
-      - name: link
-        label: Link to paper (DOI)
-        type: string
-        description: "Example: https://doi.org/10.1016/j.watres.2024.122500"
-      - name: scales
-        label: Research scale
-        type: select
-        description: Choose one or more. The paper appears under each chosen scale.
-        options:
-          multiple: true
-          values:
-            - { value: lab, label: Laboratory }
-            - { value: field, label: Field }
-            - { value: landscape, label: Landscape }
+      - name: items
+        label: Papers (order here = order on the website)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{year} · {title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: authors, label: Authors, type: string, description: "Example: Zhou, H., Zheng, W., Bhattarai, R." }
+          - { name: year, label: Year, type: number, required: true }
+          - { name: journal, label: Journal, type: string }
+          - { name: details, label: "Volume, pages", type: string, description: "Example: 267, 122500" }
+          - { name: link, label: Link to paper (DOI), type: string }
+          - name: scales
+            label: Research scale
+            type: select
+            description: Choose one or more. The paper appears under each chosen scale.
+            options:
+              multiple: true
+              values:
+                - { value: lab, label: Laboratory }
+                - { value: field, label: Field }
+                - { value: landscape, label: Landscape }
 
+  # ---------------------------------------------------------------- Projects
   - name: projects
     label: Projects & Grants
     type: file
     path: content/projects.json
-    list: true
     fields:
-      - name: title
-        label: Project title
-        type: string
-        required: true
-      - name: scale
-        label: Research scale
-        type: select
-        options:
-          values:
-            - { value: lab, label: Laboratory }
-            - { value: field, label: Field }
-            - { value: landscape, label: Landscape }
-      - name: status
-        label: Status
-        type: select
-        description: "Future direction = shown under Future research directions"
-        options:
-          values:
-            - { value: ongoing, label: Ongoing }
-            - { value: completed, label: Completed }
-            - { value: future, label: Future direction }
-      - name: years
-        label: Years
-        type: string
-        description: "Example: 2025–2027"
-      - name: role
-        label: Role
-        type: string
-        description: "Example: PI or Co-PI. Projects with a role also appear under Grants in the CV."
-      - name: funder
-        label: Funder
-        type: string
+      - name: items
+        label: Projects (order here = order on the website)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Project title, type: string, required: true }
+          - name: scale
+            label: Research scale
+            type: select
+            options:
+              values:
+                - { value: lab, label: Laboratory }
+                - { value: field, label: Field }
+                - { value: landscape, label: Landscape }
+          - name: status
+            label: Status
+            type: select
+            description: "Future direction = shown under Future research directions"
+            options:
+              values:
+                - { value: ongoing, label: Ongoing }
+                - { value: completed, label: Completed }
+                - { value: future, label: Future direction }
+          - { name: years, label: Years, type: string, description: "Example: 2025–2027" }
+          - { name: role, label: Role, type: string, description: "PI or Co-PI. Projects with a role also appear under Grants in the CV." }
+          - { name: funder, label: Funder, type: string }
 
+  # ---------------------------------------------------------------- CV
+  - name: cv
+    label: CV (education, positions, research areas)
+    type: file
+    path: content/cv.json
+    fields:
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{degree}" }
+        fields:
+          - { name: degree, label: Degree, type: string }
+          - { name: place, label: University, type: string }
+          - { name: year, label: Year, type: string }
+      - name: positions
+        label: Positions
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Position, type: string }
+          - { name: place, label: Where, type: string }
+          - { name: years, label: Years, type: string }
+      - name: research_areas
+        label: Research areas
+        type: string
+        list: true
+
+  # ---------------------------------------------------------------- Awards
   - name: awards
     label: Honors & Awards
     type: file
     path: content/awards.json
-    list: true
     fields:
-      - name: year
-        label: Year
-        type: string
-        description: "Example: 2026 or 2025–26"
-      - name: text
-        label: Award
-        type: string
-        required: true
+      - name: items
+        label: Awards (order here = order on the website)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{year} · {text}" }
+        fields:
+          - { name: year, label: Year, type: string, description: "Example: 2026 or 2025–26" }
+          - { name: text, label: Award, type: string, required: true }
 
+  # ---------------------------------------------------------------- Gallery
   - name: gallery
     label: Gallery photos
     type: file
     path: content/gallery.json
-    list: true
     fields:
-      - name: year
-        label: Year
-        type: number
-        required: true
-      - name: photo
-        label: Photo
-        type: image
-        required: true
-      - name: caption
-        label: Caption
-        type: string
-
-  - name: research-photos
-    label: Research page photos
-    type: file
-    path: content/research-photos.json
-    fields:
-      - { name: lab, label: Laboratory scale card, type: image }
-      - { name: field, label: Field scale card, type: image }
-      - { name: landscape, label: Landscape scale card, type: image }
-      - { name: how, label: HOW card, type: image }
-      - { name: where, label: WHERE card, type: image }
-      - { name: when, label: WHEN card, type: image }
+      - name: items
+        label: Photos (grouped by year on the website; order within a year = order here)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{year} · {caption}" }
+        fields:
+          - { name: year, label: Year, type: number, required: true }
+          - { name: photo, label: Photo, type: image, required: true }
+          - { name: caption, label: Caption, type: string }

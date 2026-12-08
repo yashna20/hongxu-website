@@ -1,4 +1,4 @@
-[
+{ "items":[
     {
       "title": "Treatment trains vs. single-stage biochar-enhanced woodchip bioreactors",
       "authors": "Zhou, H., et al.",
@@ -80,4 +80,4 @@
       "link": "https://doi.org/10.1016/j.resconrec.2019.06.017",
       "scales": ["lab"]
     }
-  ]
+  ]}

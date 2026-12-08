@@ -1,0 +1,17 @@
+{
+    "scales_title": "Three complementary research scales",
+    "scales": [
+      { "area": "lab", "title": "Laboratory scale", "subtitle": "Experimental investigations", "text": "Material innovation, fundamental mechanisms, and technology development", "photo": "" },
+      { "area": "field", "title": "Field scale", "subtitle": "Field experiments and observations", "text": "Technology validation, performance evaluation, and system optimization", "photo": "" },
+      { "area": "landscape", "title": "Landscape scale", "subtitle": "Data-driven environmental management", "text": "Spatial prioritization, predictive modeling, and precision decision-making", "photo": "" }
+    ],
+    "arrow1": "Integrated multiscale evidence",
+    "questions_title": "Fundamental research questions",
+    "questions": [
+      { "word": "HOW", "label": "Design and optimize", "text": "How can we develop effective materials and treatment systems for specific pollutants and environmental conditions?", "photo": "" },
+      { "word": "WHERE", "label": "Target and implement", "text": "Where should treatment technologies be implemented to maximize environmental benefits and address pollution hotspots?", "photo": "" },
+      { "word": "WHEN", "label": "Operate and adapt", "text": "When should technologies be deployed, operated, maintained, or regenerated in response to changing environmental conditions?", "photo": "" }
+    ],
+    "arrow2": "Cross-cutting sustainability assessment: Technical performance + TEA + LCA",
+    "outcome": "Scalable, cost-effective, environmentally sustainable solutions"
+  }
