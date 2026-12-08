@@ -45,28 +45,31 @@
     document.querySelectorAll(".page-section").forEach(sec => sectionWatcher.observe(sec));
     setActive("about");
   
-    /* ---------- Left profile sidebar ---------- */
-    const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
-    const L = PROFILE.links;
-    const links = [
-      ["fa-solid fa-location-dot", PROFILE.location, null],
-      ["fa-solid fa-envelope", PROFILE.email, "mailto:" + PROFILE.email],
-      ["fa-solid fa-graduation-cap", "Google Scholar", L.scholar],
-      ["fa-brands fa-linkedin", "LinkedIn", L.linkedin],
-      ["fa-brands fa-orcid", "ORCID", L.orcid]
-    ].filter(([, label, href]) => label && href !== "");
-    $("#sidebar").innerHTML = `
-      ${PROFILE.photo ? `<img class="avatar" src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="avatar" aria-hidden="true">${esc(initials)}</div>`}
-      <p class="name">${esc(PROFILE.name)}</p>
-      <p class="bio-line">${esc(PROFILE.title)}<br>${esc(PROFILE.org)}<br>${esc(PROFILE.university)}</p>
-      <ul>${links.map(([icon, label, href]) => `<li><span aria-hidden="true"><i class="${icon}"></i></span>${href ? `<a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a>` : esc(label)}</li>`).join("")}</ul>`;
+    /* ---------- Left profile sidebar (re-drawn after content/profile.json loads) ---------- */
+    const drawSidebar = () => {
+      const initials = PROFILE.name.split(" ").map(w => w[0]).join("");
+      const L = PROFILE.links;
+      const links = [
+        ["fa-solid fa-location-dot", PROFILE.location, null],
+        ["fa-solid fa-envelope", PROFILE.email, "mailto:" + PROFILE.email],
+        ["fa-solid fa-graduation-cap", "Google Scholar", L.scholar],
+        ["fa-brands fa-linkedin", "LinkedIn", L.linkedin],
+        ["fa-brands fa-orcid", "ORCID", L.orcid]
+      ].filter(([, label, href]) => label && href !== "");
+      $("#sidebar").innerHTML = `
+        ${PROFILE.photo ? `<img class="avatar" src="${esc(PROFILE.photo)}" alt="${esc(PROFILE.name)}">` : `<div class="avatar" aria-hidden="true">${esc(initials)}</div>`}
+        <p class="name">${esc(PROFILE.name)}</p>
+        <p class="bio-line">${esc(PROFILE.title)}<br>${esc(PROFILE.org)}<br>${esc(PROFILE.university)}</p>
+        <ul>${links.map(([icon, label, href]) => `<li><span aria-hidden="true"><i class="${icon}"></i></span>${href ? `<a href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(label)}</a>` : esc(label)}</li>`).join("")}</ul>`;
+      document.querySelectorAll("[data-scholar]").forEach(el => { el.href = PROFILE.links.scholar; el.target = "_blank"; el.rel = "noopener"; });
+      document.querySelectorAll("[data-cv]").forEach(el => { el.href = PROFILE.cv || "#"; if (PROFILE.cv) { el.target = "_blank"; el.rel = "noopener"; } });
+    };
+    drawSidebar();
   
     /* ---------- Footer ---------- */
     $("#footer").innerHTML = `<div>© ${new Date().getFullYear()} ${esc(PROFILE.name)} · ${esc(PROFILE.org)}</div>`;
   
-    /* ---------- Small links filled from PROFILE ---------- */
-    document.querySelectorAll("[data-scholar]").forEach(el => { el.href = PROFILE.links.scholar; el.target = "_blank"; el.rel = "noopener"; });
-    document.querySelectorAll("[data-cv]").forEach(el => { el.href = PROFILE.cv; });
+    /* ---------- Education (from data.js) ---------- */
     fill("#education", EDUCATION.map(e => `<li><b>${esc(e.degree)}</b>, ${esc(e.place)}, ${esc(e.year)}</li>`).join(""));
   
     /* ---------- Reusable pieces ---------- */
@@ -92,8 +95,20 @@
     const load = file => fetch(`content/${file}`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
   
     Promise.all([
-      load("publications.json"), load("projects.json"), load("awards.json"), load("research-photos.json")
-    ]).then(([pubsData, projData, awardsData, photos]) => {
+      load("publications.json"), load("projects.json"), load("awards.json"), load("research-photos.json"), load("profile.json")
+    ]).then(([pubsData, projData, awardsData, photos, profile]) => {
+      /* Profile edits from Pages CMS override data.js (empty boxes are ignored, except ORCID/CV which may be cleared) */
+      if (profile) {
+        if (profile.photo) PROFILE.photo = profile.photo;
+        if (profile.title) PROFILE.title = profile.title;
+        if (profile.email) PROFILE.email = profile.email;
+        if (profile.scholar) PROFILE.links.scholar = profile.scholar;
+        if (profile.linkedin) PROFILE.links.linkedin = profile.linkedin;
+        PROFILE.links.orcid = profile.orcid || "";
+        PROFILE.cv = profile.cv || "";
+        drawSidebar();
+      }
+  
       const PUBLICATIONS = Array.isArray(pubsData) ? pubsData : [];
       const PROJECTS = Array.isArray(projData) ? projData : [];
       const AWARDS = Array.isArray(awardsData) ? awardsData : [];

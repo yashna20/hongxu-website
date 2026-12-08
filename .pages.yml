@@ -4,9 +4,39 @@
 media:
   input: assets/images
   output: assets/images
-  categories: [image]
+  categories: [image, document]
 
 content:
+  - name: profile
+    label: Profile
+    type: file
+    path: content/profile.json
+    fields:
+      - name: photo
+        label: Profile photo
+        type: image
+        description: A square or portrait photo works best.
+      - name: title
+        label: Job title
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: scholar
+        label: Google Scholar link
+        type: string
+      - name: linkedin
+        label: LinkedIn link
+        type: string
+      - name: orcid
+        label: ORCID link
+        type: string
+        description: Leave empty to hide it.
+      - name: cv
+        label: CV (PDF)
+        type: file
+        description: Upload a PDF. The "Download full CV" link will use it.
+        
   - name: publications
     label: Publications
     type: file
