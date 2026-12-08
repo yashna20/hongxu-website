@@ -1,86 +1,87 @@
 # Hongxu Zhou — personal website
 
-Plain HTML/CSS/JS academic site (sidebar profile + pages). No template, no Jekyll.
+A one-page academic website (Home · Research · Projects & Publications · CV) plus a separate Gallery page.
+Plain HTML/CSS/JavaScript, hosted for free on GitHub Pages.
 
-## Folder structure
+**Live site:** https://HISUSERNAME.github.io  ← replace with the real address
 
+---
+
+## For Dr. Zhou: how to update the website (no code)
+
+All updates are made through **Pages CMS**, a simple form-based editor.
+
+1. Go to **https://app.pagescms.org** and click **Sign in with GitHub**.
+2. Open this website's repository.
+3. Choose what to update from the left menu, edit or click **Add**, then click **Save**.
+4. Wait **1–2 minutes** and refresh the website. Your change is live.
+
+| To update… | Open in Pages CMS |
+|---|---|
+| Profile photo, job title, email, Google Scholar / LinkedIn / ORCID links, CV (PDF) | **Profile** |
+| Add or edit a paper (choose Laboratory, Field and/or Landscape) | **Publications** |
+| Add or edit a project or grant (Ongoing / Completed / Future direction) | **Projects & Grants** |
+| Add an award | **Honors & Awards** |
+| Add photos to the Gallery (grouped by year) | **Gallery photos** |
+| Add photos to the six Research cards | **Research page photos** |
+
+**Tips**
+- Use **JPG** for photos and **PNG** for figures or maps. Avoid iPhone **HEIC** files.
+- Keep photos under about **1600 px wide / 500 KB** so the site loads quickly.
+- Every save is recorded, so any change can be undone.
+
+---
+
+## For developers
+
+### Folder structure
 ```
 hongxu-website/
-├── index.html          Home: title, vision, 3 scale cards, framework, news
-├── research.html       Research overview: scales, How/Where/When, TEA+LCA, all projects
-├── laboratory.html     Laboratory scale page (its projects + papers)
-├── field.html          Field scale page
-├── landscape.html      Landscape scale page
-├── publications.html   All papers, with filter buttons by scale
-├── cv.html             Education, positions, research areas, grants, awards, CV PDF
-├── contact.html        Email, office, note for students/collaborators
-├── css/style.css       All styling (colours are at the top)
-├── js/data.js          ALL CONTENT LIVES HERE (papers, projects, news, awards)
-├── js/main.js          Builds the menu/footer and fills pages from data.js
-├── assets/images/      Put photos here (headshot.jpg, lab.jpg, field.jpg, landscape.jpg)
-└── .nojekyll           Tells GitHub Pages to serve the files as-is
+├── index.html            The whole one-page site (Home, Research, Projects & Publications, CV)
+├── gallery.html          Gallery page (opens in a new tab, dark theme)
+├── .pages.yml            Pages CMS settings: which forms appear in the editor
+├── content/              Everything editable in Pages CMS (do not rename these files)
+│   ├── profile.json          photo, title, email, links, CV
+│   ├── publications.json     papers (scales: lab / field / landscape)
+│   ├── projects.json         projects and grants (status: ongoing / completed / future)
+│   ├── awards.json           honors and awards
+│   ├── gallery.json          gallery photos (year, photo, caption)
+│   └── research-photos.json  photos for the six Research cards
+├── js/data.js            Fixed info: name, organization, research scale text, education
+├── js/main.js            Builds the menu, sidebar and footer, and fills the page from content/
+├── js/gallery.js         Builds the Gallery from content/gallery.json
+├── css/style.css         All styling
+├── assets/images/        Images (uploads from Pages CMS also land here)
+└── .nojekyll             Tells GitHub Pages to serve the files as-is
 ```
 
-## 1. Set up your laptop (one time)
-
-1. Install **VS Code**: https://code.visualstudio.com
-2. In VS Code, open Extensions (Ctrl/Cmd+Shift+X), install **Live Server** (by Ritwick Dey).
-3. Install **Git**: https://git-scm.com/downloads (Mac: run `git --version` in Terminal and it will offer to install).
-
-## 2. Run it locally
-
-1. Unzip `hongxu-website.zip` somewhere easy (e.g. Documents).
-2. VS Code → File → Open Folder → pick `hongxu-website`.
-3. Right-click `index.html` → **Open with Live Server**.
-4. It opens at `http://127.0.0.1:5500`. Every time you save a file, the browser refreshes.
-
-(No VS Code? Double-clicking `index.html` also works.)
-
-## 3. Everyday edits
-
+### Where to change what (in code)
 | To change… | Edit |
 |---|---|
-| Add a paper | `js/data.js` → `PUBLICATIONS` (copy a line, change it). `scales: ["lab"]`, `["field"]`, `["landscape"]`, or several. |
-| Add a project / change status | `js/data.js` → `PROJECTS`, `status: "ongoing" / "completed" / "future"` |
-| News on home page | `js/data.js` → `NEWS` |
-| Email, Scholar, LinkedIn, ORCID, photo | `js/data.js` → `PROFILE` |
-| Colours / fonts | top of `css/style.css` |
-| Page wording | the matching `.html` file |
+| Intro title, tagline, vision paragraph | `index.html` → `#about` section |
+| Research card text, How/Where/When text | `index.html` → `#research` section |
+| Positions, research areas (CV) | `index.html` → `#cv` section |
+| Scale descriptions (under each scale heading) | `js/data.js` → `SCALES` |
+| Education | `js/data.js` → `EDUCATION` |
+| Colors, fonts, spacing | `css/style.css` |
+| Fields shown in Pages CMS | `.pages.yml` |
 
-Photos: drop files in `assets/images/`, then replace the dashed "Photo goes here" box in each scale page
-(the exact `<img>` line is in a comment right above each one).
-Headshot: save as `assets/images/headshot.jpg` and set `photo: "assets/images/headshot.jpg"` in `js/data.js`.
-CV: save his CV as `assets/cv.pdf`.
+### Run it locally
+1. Open the folder in **VS Code**.
+2. Right-click `index.html` → **Open with Live Server** (extension by Ritwick Dey).
 
-## 4. Before going live — confirm with Dr. Zhou
+Double-clicking `index.html` will not load papers or awards, because the page reads the `content/` files and needs a local server.
 
-- [ ] Which scale each paper belongs to (current tags are a first guess)
-- [ ] DOI links for each paper (`link: "https://doi.org/..."`)
-- [ ] Google Scholar + LinkedIn URLs, and that hongxu@illinois.edu is the right email
-- [ ] Show all 5 questions (What/How/Where/When/Cost) or just How/Where/When?
-- [ ] Headshot, CV PDF, and photos for lab / field / landscape
-
-## 5. Put it on his GitHub (when ready)
-
-1. He creates a free account at github.com and a **public** repo named exactly
-   `HISUSERNAME.github.io`, then adds you: repo → Settings → Collaborators → Add people.
-2. In VS Code, open a terminal (Terminal → New Terminal) inside the folder and run:
-
-```bash
-git init
-git add .
-git commit -m "First version of website"
-git branch -M main
-git remote add origin https://github.com/HISUSERNAME/HISUSERNAME.github.io.git
-git push -u origin main
+### Updating the code safely
+Pages CMS saves changes directly to GitHub, so **always pull first**:
 ```
-
-3. On GitHub: repo → Settings → Pages → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → Save.
-4. After 1–2 minutes the site is live at `https://HISUSERNAME.github.io`.
-
-Later updates: edit, then
-```bash
+git pull
+# ...make your changes...
 git add .
-git commit -m "Add new paper"
+git commit -m "Describe the change"
 git push
 ```
+If a push is rejected, run `git pull --no-rebase --no-edit` and push again.
+
+### Publishing settings
+GitHub repo → **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)**.
