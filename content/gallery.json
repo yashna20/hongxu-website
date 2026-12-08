@@ -1,1 +1,16 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "year": 2026,
+      "photo": "assets/images/IMG_6572.JPG"
+    },
+    {
+      "year": 2026,
+      "photo": "assets/images/IMG_6575.JPG"
+    },
+    {
+      "year": 2026,
+      "photo": "assets/images/IMG_2744.JPG"
+    }
+  ]
+}
