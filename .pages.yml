@@ -27,10 +27,6 @@ content:
       - { name: email, label: Email, type: string }
       - { name: scholar, label: Google Scholar link, type: string }
       - { name: linkedin, label: LinkedIn link, type: string }
-      - name: cv
-        label: CV (PDF)
-        type: file
-        description: Upload a PDF. The "Download full CV" link uses it.
 
   # ---------------------------------------------------------------- Home
   - name: home
@@ -210,10 +206,14 @@ content:
 
   # ---------------------------------------------------------------- CV
   - name: cv
-    label: CV (education, positions, research areas)
+    label: CV (PDF download, education, positions, research areas)
     type: file
     path: content/cv.json
     fields:
+      - name: pdf
+        label: CV PDF (for download)
+        type: file
+        description: Upload the CV as a PDF. A "Download CV (PDF)" button then shows in the CV section. Leave empty to hide the button.
       - name: education
         label: Education
         type: object

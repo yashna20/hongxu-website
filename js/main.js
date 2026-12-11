@@ -30,8 +30,8 @@
   
       /* ---------- Top menu (scrolls to each section) ---------- */
       const NAV = [
-        ["about", "Home"], ["research", S.research], ["news", S.news],
-        ["publications", S.publications], ["cv", S.cv], ["gallery", S.gallery]
+        ["about", "Home"], ["research", S.research],
+        ["publications", S.publications], ["cv", S.cv], ["news", S.news], ["gallery", S.gallery]
       ];
       fill("#masthead", `
         <nav class="nav">
@@ -154,8 +154,9 @@
   
       /* ---------- CV ---------- */
       const C = cv || {};
+      const cvFile = C.pdf || P.cv;
       const cvLink = $("[data-cv]");
-      if (cvLink && P.cv) { cvLink.href = P.cv; cvLink.target = "_blank"; cvLink.rel = "noopener"; }
+      if (cvLink && cvFile) { cvLink.href = cvFile; cvLink.setAttribute("download", ""); cvLink.target = "_blank"; cvLink.rel = "noopener"; }
       else if ($("#cv-download")) { $("#cv-download").hidden = true; }
       fill("#education", (C.education || []).map(e => `<li><b>${esc(e.degree)}</b>${e.place ? `, ${esc(e.place)}` : ""}${e.year ? `, ${esc(e.year)}` : ""}</li>`).join(""));
       fill("#positions", (C.positions || []).map(p => `<li><b>${esc(p.title)}</b>${p.place ? `, ${esc(p.place)}` : ""}${p.years ? `, ${esc(p.years)}` : ""}</li>`).join(""));
