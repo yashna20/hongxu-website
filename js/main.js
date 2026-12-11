@@ -24,7 +24,9 @@
       const areaName = id => (AREAS.find(a => a.id === id) || {}).name || id;
       const STATUS = { ongoing: "Ongoing", completed: "Completed", future: "Future direction" };
       const tag = id => id ? `<span class="tag s-${esc(id)}">${esc(areaName(id).replace(/ scale$/i, ""))}</span>` : "";
-      document.title = P.name || document.title;
+      const onGallery = document.body.dataset.page === "gallery";
+      const toSection = id => onGallery ? `index.html#${id}` : `#${id}`;
+      document.title = onGallery ? `${S.gallery || "Gallery"} | ${P.name || ""}` : (P.name || document.title);
   
       /* ---------- Top menu (scrolls to each section) ---------- */
       const NAV = [
@@ -33,10 +35,10 @@
       ];
       fill("#masthead", `
         <nav class="nav">
-          <a class="site-title" href="#about">${esc(P.name)}</a>
+          <a class="site-title" href="${toSection("about")}">${esc(P.name)}</a>
           <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
           <ul id="nav-links" class="nav-links">
-            ${NAV.map(([id, label]) => `<li><a href="#${id}" data-sec="${id}">${esc(label || id)}</a></li>`).join("")}
+            ${NAV.map(([id, label]) => `<li><a href="${id === "gallery" ? "gallery.html" : toSection(id)}" data-sec="${id}">${esc(label || id)}</a></li>`).join("")}
           </ul>
         </nav>`);
       const btn = $(".menu-btn"), navList = $("#nav-links");
@@ -55,7 +57,7 @@
         entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
       }, { rootMargin: "-40% 0px -55% 0px" });
       document.querySelectorAll(".page-section").forEach(sec => sectionWatcher.observe(sec));
-      setActive("about");
+      setActive(onGallery ? "gallery" : "about");
   
       /* ---------- Sidebar ---------- */
       const initials = (P.name || "").split(" ").map(w => w[0]).join("");
@@ -63,8 +65,7 @@
         ["fa-solid fa-location-dot", P.location, null],
         ["fa-solid fa-envelope", P.email, P.email ? "mailto:" + P.email : null],
         ["fa-solid fa-graduation-cap", P.scholar ? "Google Scholar" : "", P.scholar],
-        ["fa-brands fa-linkedin", P.linkedin ? "LinkedIn" : "", P.linkedin],
-        ["fa-brands fa-orcid", P.orcid ? "ORCID" : "", P.orcid]
+        ["fa-brands fa-linkedin", P.linkedin ? "LinkedIn" : "", P.linkedin]
       ].filter(([, label]) => label);
       fill("#sidebar", `
         ${P.photo ? `<img class="avatar" src="${esc(P.photo)}" alt="${esc(P.name)}">` : `<div class="avatar" aria-hidden="true">${esc(initials)}</div>`}
@@ -151,8 +152,8 @@
       /* ---------- CV ---------- */
       const C = cv || {};
       const cvLink = $("[data-cv]");
-      if (P.cv) { cvLink.href = P.cv; cvLink.target = "_blank"; cvLink.rel = "noopener"; }
-      else { $("#cv-download").hidden = true; }
+      if (cvLink && P.cv) { cvLink.href = P.cv; cvLink.target = "_blank"; cvLink.rel = "noopener"; }
+      else if ($("#cv-download")) { $("#cv-download").hidden = true; }
       fill("#education", (C.education || []).map(e => `<li><b>${esc(e.degree)}</b>${e.place ? `, ${esc(e.place)}` : ""}${e.year ? `, ${esc(e.year)}` : ""}</li>`).join(""));
       fill("#positions", (C.positions || []).map(p => `<li><b>${esc(p.title)}</b>${p.place ? `, ${esc(p.place)}` : ""}${p.years ? `, ${esc(p.years)}` : ""}</li>`).join(""));
       fill("#research-areas", (C.research_areas || []).map(r => `<li>${esc(r)}</li>`).join(""));
@@ -181,8 +182,9 @@
           </div>`).join(""));
       }
   
-      /* ---------- Photo viewer with zoom ---------- */
+      /* ---------- Photo viewer with zoom (gallery page only) ---------- */
       const lb = $("#lightbox"), stage = $("#lb-stage"), img = $("#lb-img");
+      if (!lb) return;
       let current = 0, scale = 1, x = 0, y = 0, lastFocus = null;
       const pointers = new Map();
       let pinchStart = 0, pinchScale = 1, dragStart = null;
