@@ -267,3 +267,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
    .lightbox .lb-nav[hidden] { display: none; }
    @media (max-width: 600px) { .lb-stage { padding: 56px 8px 0; } .lb-nav { top: auto; bottom: 18px; transform: none; } }
    @media (prefers-reduced-motion: reduce) { .g-item img, .lb-stage img { transition: none; } }
+
+   /* ---------- Font: Open Sans everywhere (like the CMU lab site) ---------- */
+  body, h1, h2, h3, h4, .site-title, .sidebar .name, .avatar, .page-section h4 {
+    font-family: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  h1, h2, .section-title { font-weight: 700; letter-spacing: -0.01em; }
+  h3, h4 { font-weight: 600; }
