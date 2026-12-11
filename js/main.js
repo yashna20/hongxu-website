@@ -41,23 +41,25 @@
             ${NAV.map(([id, label]) => `<li><a href="${id === "gallery" ? "gallery.html" : toSection(id)}" data-sec="${id}">${esc(label || id)}</a></li>`).join("")}
           </ul>
         </nav>`);
-      const btn = $(".menu-btn"), navList = $("#nav-links");
-      btn.addEventListener("click", () => {
-        const open = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!open));
-        navList.classList.toggle("open", !open);
-      });
-      navList.addEventListener("click", e => {
-        if (e.target.closest("a")) { btn.setAttribute("aria-expanded", "false"); navList.classList.remove("open"); }
-      });
-      const setActive = id => document.querySelectorAll(".nav-links a[data-sec]").forEach(a => {
-        if (a.dataset.sec === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-      });
-      const sectionWatcher = new IntersectionObserver(entries => {
-        entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
-      }, { rootMargin: "-40% 0px -55% 0px" });
-      document.querySelectorAll(".page-section").forEach(sec => sectionWatcher.observe(sec));
-      setActive(onGallery ? "gallery" : "about");
+      if (!onGallery) {
+        const btn = $(".menu-btn"), navList = $("#nav-links");
+        btn.addEventListener("click", () => {
+          const open = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!open));
+          navList.classList.toggle("open", !open);
+        });
+        navList.addEventListener("click", e => {
+          if (e.target.closest("a")) { btn.setAttribute("aria-expanded", "false"); navList.classList.remove("open"); }
+        });
+        const setActive = id => document.querySelectorAll(".nav-links a[data-sec]").forEach(a => {
+          if (a.dataset.sec === id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        });
+        const sectionWatcher = new IntersectionObserver(entries => {
+          entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+        }, { rootMargin: "-40% 0px -55% 0px" });
+        document.querySelectorAll(".page-section").forEach(sec => sectionWatcher.observe(sec));
+        setActive(onGallery ? "gallery" : "about");
+      }
   
       /* ---------- Sidebar ---------- */
       const initials = (P.name || "").split(" ").map(w => w[0]).join("");
@@ -76,6 +78,7 @@
   
       /* ---------- Section titles ---------- */
       document.querySelectorAll("[data-title]").forEach(el => { el.textContent = S[el.dataset.title] || ""; });
+      text("#g-title", `${(S.gallery || "Gallery").toUpperCase()} - ${P.name || ""}`);
   
       /* ---------- Home ---------- */
       const H = home || {};

@@ -279,13 +279,25 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   h1, h2, .section-title { font-weight: 700; letter-spacing: -0.01em; }
   h3, h4 { font-weight: 600; }
 
-  /* ---------- Gallery as its own page (same tab) ---------- */
-.gallery-page-wrap { max-width: var(--max); margin: 0 auto; padding: 32px 20px 60px; }
-.gallery-page-wrap .section-title { font-size: 28px; }
+ /* ---------- Gallery page: all black, no menu (like boshui.us/gallery) ---------- */
+  body.gallery-page { background: #111; color: #ccc; }
+  .g-page { max-width: 1300px; margin: 0 auto; padding: 28px 24px 70px; text-align: center; }
+  .g-back { display: inline-block; color: #999; font-size: 15px; margin-bottom: 30px; }
+  .g-back:hover { color: #fff; text-decoration: none; }
+  .g-title { color: #fff; font-size: 34px; font-weight: 700; margin: 0 0 36px; border: 0; }
+  .g-page .g-year h3 { color: #999; font-size: 20px; font-weight: 400; margin: 34px 0 24px; border: 0; padding: 0; }
+  .g-page .g-grid { gap: 20px; }
+  .g-page .g-item img { aspect-ratio: 3 / 4; border-radius: 0; }
+  .g-page .g-item figcaption { color: #999; text-align: center; }
 
 /* ---------- Justified paragraphs ---------- */
 .vision, .area-desc, .news-sum, .fcard p:not(.sub) {
   text-align: justify;
-  hyphens: auto;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
 }
+
+/* ---------- Name in bold ---------- */
+.site-title, .sidebar .name { font-weight: 700; }
   

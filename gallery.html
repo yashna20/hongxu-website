@@ -8,16 +8,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body data-page="gallery">
+<body data-page="gallery" class="gallery-page">
   <!-- Gallery photos come from content/gallery.json (edit them in Pages CMS). -->
-  <header id="masthead" class="masthead"></header>
-  <main class="gallery-page-wrap">
-    <div class="gallery-band">
-      <h1 class="section-title" data-title="gallery"></h1>
-      <div id="gallery-years"><p class="g-empty">Photos coming soon.</p></div>
-    </div>
+  <main class="g-page">
+    <a class="g-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Home</a>
+    <h1 class="g-title" id="g-title">Gallery</h1>
+    <div id="gallery-years"><p class="g-empty">Photos coming soon.</p></div>
   </main>
-  <footer id="footer" class="footer"></footer>
 
   <!-- Photo viewer (opens when a photo is clicked) -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
