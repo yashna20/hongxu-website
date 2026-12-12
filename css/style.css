@@ -291,7 +291,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
   .g-page .g-item figcaption { color: #999; text-align: center; }
 
 /* ---------- Justified paragraphs ---------- */
-.vision, .area-desc, .news-sum {
+.vision, .area-desc, .news-sum, .future-intro {
   text-align: justify;
   hyphens: none;
   word-break: normal;
@@ -304,4 +304,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 /* ---------- CV download button ---------- */
 .cv-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border: 1.5px solid var(--accent); border-radius: 8px; color: var(--accent); font-weight: 600; }
 .cv-btn:hover { background: var(--accent); color: #fff; text-decoration: none; }
+
+/* ---------- Future research directions ---------- */
+#future-block { margin-top: 28px; }
+#future-block[hidden], .pp-note[hidden], .future-intro[hidden] { display: none; }
+.future-intro { margin: 6px 0 10px; }
   

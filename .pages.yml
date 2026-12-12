@@ -47,10 +47,8 @@ content:
       - { name: research, label: Research section title, type: string }
       - { name: news, label: News section title, type: string }
       - { name: publications, label: Projects & Publications section title, type: string }
-      - { name: future, label: Future research directions title, type: string }
       - { name: cv, label: CV section title, type: string }
       - { name: gallery, label: Gallery section title, type: string }
-      - { name: scholar_note, label: Note under publications, type: string }
 
   # ---------------------------------------------------------------- Research diagram
   - name: research
@@ -94,7 +92,7 @@ content:
 
   # ---------------------------------------------------------------- News
   - name: news
-    label: News & Media
+    label: News
     type: file
     path: content/news.json
     fields:
@@ -147,6 +145,10 @@ content:
     type: file
     path: content/publications.json
     fields:
+      - name: scholar_note
+        label: Note under the publications
+        type: string
+        description: Links to Google Scholar (the link from Profile). Leave empty to hide it.
       - name: items
         label: Papers (order here = order on the website)
         type: object
@@ -176,6 +178,13 @@ content:
     type: file
     path: content/projects.json
     fields:
+      - name: future_title
+        label: Future research directions - heading
+        type: string
+      - name: future_intro
+        label: Future research directions - intro paragraph
+        type: text
+        description: A short paragraph on where the research is heading. Projects below with Status = "Future direction" are listed under it. If both are empty, the whole part is hidden.
       - name: items
         label: Projects (order here = order on the website)
         type: object

@@ -145,10 +145,20 @@
           <h4>Publications</h4>
           ${list.length ? `<ol class="pubs">${list.map(pubItem).join("")}</ol>` : `<p class="empty">Publications in progress.</p>`}`;
       }).join(""));
-      fill("#pp-future", PROJ.filter(p => p.status === "future").map(p => projItem(p, true)).join(""));
+      /* Future research directions: heading + intro (Projects & Grants form) + future projects */
+      const PR = projects || {}, PU = pubs || {};
+      const FUT = PROJ.filter(p => p.status === "future");
+      const futIntro = PR.future_intro || "";
+      text("#future", PR.future_title || S.future || "Future research directions");
+      text("#future-intro", futIntro);
+      if ($("#future-intro")) $("#future-intro").hidden = !futIntro;
+      fill("#pp-future", FUT.map(p => projItem(p, true)).join(""));
+      if ($("#future-block")) $("#future-block").hidden = !futIntro && !FUT.length;
       const scholarNote = $("#scholar-note");
       if (scholarNote) {
-        scholarNote.textContent = S.scholar_note || "";
+        const noteText = PU.scholar_note ?? S.scholar_note ?? "";
+        scholarNote.textContent = noteText;
+        scholarNote.parentElement.hidden = !noteText;
         if (P.scholar) { scholarNote.href = P.scholar; scholarNote.target = "_blank"; scholarNote.rel = "noopener"; }
       }
   
