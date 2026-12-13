@@ -5,8 +5,42 @@
       "type": "News",
       "title": "U of I team develops innovative water treatment system",
       "outlet": "WCIA 3 News",
-      "link": "https://www.wcia.com/news/agriculture/u-of-i-team-develops-innovative-water-treatment-system/",
-      "summary": "Coverage of a new edge-of-field system combining a woodchip bioreactor with designer biochar to remove nitrogen and phosphorus from farm drainage."
+      "link": "https://www.wcia.com/news/agriculture/u-of-i-team-develops-innovative-water-treatment-system/"
+    },
+    {
+      "date": "Apr 2025",
+      "type": "Feature",
+      "title": "New water treatment process removes pollutants most now don't",
+      "outlet": "Science News Explores",
+      "link": "https://www.snexplores.org/article/biochar-water-treatment-pollution"
+    },
+    {
+      "date": "Oct 2024",
+      "type": "News",
+      "title": "Study combines woodchips, microbes and biochar to clean water of pharmaceuticals",
+      "outlet": "The Microbiologist",
+      "link": "https://www.the-microbiologist.com/news/study-combines-woodchips-microbes-and-biochar-to-clean-water-of-pharmaceuticals/4387.article"
+    },
+    {
+      "date": "Nov 2024",
+      "type": "Feature",
+      "title": "Designer biochar could bring fertilizer pollution full circle",
+      "outlet": "Anthropocene Magazine",
+      "link": "https://www.anthropocenemagazine.org/2024/11/designer-biochar-could-bring-fertilizer-pollution-full-circle/"
+    },
+    {
+      "date": "Nov 2024",
+      "type": "News",
+      "title": "New Biochar Technology Helps Farmers Capture and Reuse Phosphorus",
+      "outlet": "Environment + Energy Leader",
+      "link": "https://www.environmentenergyleader.com/articles/756-new-biochar-technology-helps-farmers-capture-and-reuse-phosphorus"
+    },
+    {
+      "date": "Nov 2024",
+      "type": "News",
+      "title": "Scientists tackle farm nutrient pollution with sustainable, affordable designer biochar pellets",
+      "outlet": "Illinois College of ACES",
+      "link": "https://aces.illinois.edu/news/scientists-tackle-farm-nutrient-pollution-sustainable-affordable-designer-biochar-pellets"
     }
   ]
 }
