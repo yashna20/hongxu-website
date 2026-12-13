@@ -131,7 +131,7 @@
       const projItem = (p, showScale) => `
         <li>
           ${STATUS[p.status] ? `<span class="status st-${p.status}">${STATUS[p.status]}</span>` : ""}${showScale ? tag(p.scale) : ""}
-          <span class="t">${esc(p.title)}</span>
+          <span class="t">${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}</span>
           <span class="m">${[p.role, p.funder, p.years].filter(Boolean).map(esc).join(" · ")}</span>
         </li>`;
       fill("#pp-areas", AREAS.map(a => {

@@ -211,7 +211,7 @@ content:
                 - { value: future, label: Future direction }
           - { name: years, label: Years, type: string, description: "Example: 2025–2027" }
           - { name: role, label: Role, type: string, description: "PI or Co-PI. Projects with a role also appear under Grants in the CV." }
-          - { name: funder, label: Funder, type: string }
+          - { name: link, label: Link (optional), type: string, description: "Project or grant web page. The title becomes clickable." }
 
   # ---------------------------------------------------------------- CV
   - name: cv
