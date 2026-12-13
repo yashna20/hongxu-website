@@ -1,1 +1,12 @@
-{ "items": [] }
+{
+  "items": [
+    {
+      "date": "Feb 2026",
+      "type": "News",
+      "title": "U of I team develops innovative water treatment system",
+      "outlet": "WCIA 3 News",
+      "link": "https://www.wcia.com/news/agriculture/u-of-i-team-develops-innovative-water-treatment-system/",
+      "summary": "Coverage of a new edge-of-field system combining a woodchip bioreactor with designer biochar to remove nitrogen and phosphorus from farm drainage."
+    }
+  ]
+}
