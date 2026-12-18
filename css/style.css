@@ -309,4 +309,5 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 #future-block { margin-top: 28px; }
 #future-block[hidden], .pp-note[hidden], .future-intro[hidden] { display: none; }
 .future-intro { margin: 6px 0 10px; }
-  
+
+.tagline:empty { display: none; }

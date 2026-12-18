@@ -83,7 +83,6 @@
       /* ---------- Home ---------- */
       const H = home || {};
       text("#home-title", H.title);
-      text("#home-tagline", H.tagline);
       text("#home-vision", H.vision);
   
       /* ---------- Research diagram ---------- */
@@ -135,14 +134,10 @@
           <span class="m">${[p.role, p.funder, p.years].filter(Boolean).map(esc).join(" · ")}</span>
         </li>`;
       fill("#pp-areas", AREAS.map(a => {
-        const projs = PROJ.filter(p => p.scale === a.id && p.status !== "future");
         const list = PUBS.filter(p => (p.scales || []).includes(a.id));
         return `
           <h3 id="area-${esc(a.id)}">${esc(a.name)}${a.focus ? ` - ${esc(a.focus)}` : ""}</h3>
           <p class="area-desc">${esc(a.summary)}${a.examples ? ` <span class="area-ex">Examples: ${esc(a.examples)}.</span>` : ""}</p>
-          <h4>Projects</h4>
-          <ul class="projects">${projs.length ? projs.map(p => projItem(p, false)).join("") : `<li class="empty">Projects coming soon.</li>`}</ul>
-          <h4>Publications</h4>
           ${list.length ? `<ol class="pubs">${list.map(pubItem).join("")}</ol>` : `<p class="empty">Publications in progress.</p>`}`;
       }).join(""));
       /* Future research directions: heading + intro (Projects & Grants form) + future projects */

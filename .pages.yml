@@ -35,7 +35,6 @@ content:
     path: content/home.json
     fields:
       - { name: title, label: Main title, type: string }
-      - { name: tagline, label: Tagline, type: string }
       - { name: vision, label: Vision paragraph, type: text }
 
   # ---------------------------------------------------------------- Section titles
@@ -46,7 +45,7 @@ content:
     fields:
       - { name: research, label: Research section title, type: string }
       - { name: news, label: News section title, type: string }
-      - { name: publications, label: Projects & Publications section title, type: string }
+      - { name: publications, label: Publications section title, type: string }
       - { name: cv, label: CV section title, type: string }
       - { name: gallery, label: Gallery section title, type: string }
 
@@ -75,20 +74,6 @@ content:
           - { name: subtitle, label: Subtitle, type: string }
           - { name: text, label: Description, type: text }
           - { name: photo, label: Photo, type: image }
-      - { name: arrow1, label: First arrow label, type: string }
-      - { name: questions_title, label: Green box title, type: string }
-      - name: questions
-        label: Question cards (green box)
-        type: object
-        list:
-          collapsible: { collapsed: true, summary: "{word} - {label}" }
-        fields:
-          - { name: word, label: Key word (e.g. HOW), type: string }
-          - { name: label, label: Label, type: string }
-          - { name: text, label: Question, type: text }
-          - { name: photo, label: Photo, type: image }
-      - { name: arrow2, label: Second arrow label, type: string }
-      - { name: outcome, label: Final outcome box, type: string }
 
   # ---------------------------------------------------------------- News
   - name: news
@@ -116,7 +101,7 @@ content:
 
   # ---------------------------------------------------------------- Research areas
   - name: areas
-    label: Research areas (Projects & Publications headings)
+    label: Research areas (Publications headings)
     type: file
     path: content/areas.json
     fields:
